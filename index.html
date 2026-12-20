@@ -172,7 +172,13 @@ async function loadKalshi() {
       document.querySelector("#kalshiYes").textContent =
         market.yes_bid_dollars
           ? "$" + market.yes_bid_dollars
-          : "—";
+          : "—";document.querySelector("#targetPrice").textContent =
+  market.floor_strike
+    ? "$" + Number(market.floor_strike).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })
+    : "—";
     } else {
       document.querySelector("#status").textContent =
         "SEARCHING FOR BTC 15M...";
