@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BTC 15M TEST</title>
+<title>BTC 15M</title>
 
 <style>
 body {
@@ -114,9 +114,13 @@ h1 {
 const btcPrice = document.querySelector("#btcPrice");
 const status = document.querySelector("#status");
 const signal = document.querySelector("#signal");
+const confidence = document.querySelector("#confidence");
+const targetPrice = document.querySelector("#targetPrice");
+const kalshiYes = document.querySelector("#kalshiYes");
 
 let currentBTC = null;
 let currentTarget = null;
+
 const ws = new WebSocket("wss://advanced-trade-ws.coinbase.com");
 
 ws.onopen = () => {
@@ -135,9 +139,11 @@ ws.onmessage = (event) => {
   if (data.channel === "ticker" && data.events) {
     const ticker = data.events[0]?.tickers?.[0];
 
-    if (ticker && ticker.price) {currentBTC = Number(ticker.price);
+    if (ticker && ticker.price) {
+      currentBTC = Number(ticker.price);
+
       btcPrice.textContent =
-        "$" + Number(ticker.price).toLocaleString("en-US", {
+        "$" + currentBTC.toLocaleString("en-US", {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2
         });
@@ -151,13 +157,13 @@ ws.onerror = () => {
 
 ws.onclose = () => {
   status.textContent = "DATA CONNECTION CLOSED";
-};
-</script>
+};</script>
+
 <script>
 async function loadKalshi() {
   try {
     const response = await fetch(
-     "https://btc-15m-proxy.smithkhalee0.workers.dev"
+      "https://btc-15m-proxy.smithkhalee0.workers.dev"
     );
 
     const data = await response.json();
@@ -169,37 +175,36 @@ async function loadKalshi() {
     if (btcMarkets.length > 0) {
       const market = btcMarkets[0];
 
-      document.querySelector("#status").textContent =
-        "KALSHI BTC MARKET FOUND";
+      status.textContent = "KALSHI BTC MARKET FOUND";
 
-      document.querySelector("#kalshiYes").textContent =
-  market.yes_bid_dollars
-    ? "$" + market.yes_bid_dollars
-    : "—";
+      currentTarget = Number(market.floor_strike);
 
-currentTarget = Number(market.floor_strike);document.querySelector("#targetPrice").textContent =
-  market.floor_strike
-    ? "$" + Number(market.floor_strike).toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })
-    : "—";
+      targetPrice.textContent =
+        "$" + currentTarget.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+
+      kalshiYes.textContent =
+        market.yes_bid_dollars
+          ? "$" + market.yes_bid_dollars
+          : "—";
+
+      updateSignal();
+
     } else {
-      document.querySelector("#status").textContent =
-        "SEARCHING FOR BTC 15M...";
+      status.textContent = "SEARCHING FOR BTC 15M...";
     }
 
   } catch (error) {
-    document.querySelector("#status").textContent =
-      "KALSHI 
-      
-      loadKalshi();
-setInterval(loadKalshi, 5000);
-setInterval(updateSignal, 1000);
+    status.textContent = "KALSHI DATA ERROR";
+  }
+}
 
 function updateSignal() {
-
-  if (currentBTC === null || currentTarget === null) return;
+  if (currentBTC === null || currentTarget === null) {
+    return;
+  }
 
   if (currentBTC > currentTarget) {
     signal.textContent = "UP";
@@ -220,7 +225,3 @@ setInterval(updateSignal, 1000);
 
 </body>
 </html>
-
-
-
-
