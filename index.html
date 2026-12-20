@@ -133,7 +133,7 @@ ws.onmessage = (event) => {
   if (data.channel === "ticker" && data.events) {
     const ticker = data.events[0]?.tickers?.[0];
 
-    if (ticker && ticker.price) {
+    if (ticker && ticker.price) {currentBTC = Number(ticker.price);
       btcPrice.textContent =
         "$" + Number(ticker.price).toLocaleString("en-US", {
           minimumFractionDigits: 2,
