@@ -117,7 +117,7 @@ const status = document.querySelector("#status");
 const ws = new WebSocket("wss://advanced-trade-ws.coinbase.com");
 
 ws.onopen = () => {
-  status.textContent = "LIVE BTC DATA";
+  status.textContent = "LIVE DATA";
 
   ws.send(JSON.stringify({
     type: "subscribe",
