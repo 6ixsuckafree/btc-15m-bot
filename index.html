@@ -191,12 +191,13 @@ currentTarget = Number(market.floor_strike);document.querySelector("#targetPrice
 
   } catch (error) {
     document.querySelector("#status").textContent =
-      "KALSHI DATA ERROR";
-  }
-}
-
-loadKalshi();
+      "KALSHI 
+      
+      loadKalshi();
 setInterval(loadKalshi, 5000);
+setInterval(updateSignal, 1000);
+
+function updateSignal() {
 
 function updateSignal() {
   if (currentBTC === null || currentTarget === null) return;
