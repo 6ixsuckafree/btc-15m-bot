@@ -68,7 +68,7 @@ h1 { margin:0; }
 
 <div class="box">
 <div class="label">TARGET</div>
-<div class="value">$—</div>
+<div class="value" id="btcPrice">$—</div>
 </div>
 
 <div class="box">
@@ -89,5 +89,33 @@ h1 { margin:0; }
 <div class="value">WAITING FOR LIVE DATA</div>
 </div>
 
-</body>
+<<script>
+const btcPrice = document.querySelector("#btcPrice");
+
+const ws = new WebSocket("wss://advanced-trade-ws.coinbase.com");
+
+ws.onopen = () => {
+  ws.send(JSON.stringify({
+    type: "subscribe",
+    product_ids: ["BTC-USD"],
+    channel: "ticker"
+  }));
+};
+
+ws.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+
+  if (data.channel === "ticker" && data.events) {
+    const ticker = data.events[0]?.tickers?.[0];
+
+    if (ticker && ticker.price) {
+      btcPrice.textContent =
+        "$" + Number(ticker.price).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+    }
+  }
+};
+</script>/body>
 </html>
