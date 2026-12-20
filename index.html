@@ -113,7 +113,8 @@ h1 {
 <script>
 const btcPrice = document.querySelector("#btcPrice");
 const status = document.querySelector("#status");
-const signal = document.querySelector("#signal");
+const signal = document.querySelector("#signal");let currentBTC = null;
+let currentTarget = null;
 const ws = new WebSocket("wss://advanced-trade-ws.coinbase.com");
 
 ws.onopen = () => {
