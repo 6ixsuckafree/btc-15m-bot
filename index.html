@@ -192,7 +192,20 @@ async function loadKalshi() {
 }
 
 loadKalshi();
-setInterval(loadKalshi, 5000);
+setInterval(loadKalshi, 5000);function updateSignal() {
+  if (currentBTC === null || currentTarget === null) return;
+
+  if (currentBTC > currentTarget) {
+    signal.textContent = "UP";
+    signal.className = "signal green";
+  } else if (currentBTC < currentTarget) {
+    signal.textContent = "DOWN";
+    signal.className = "signal red";
+  } else {
+    signal.textContent = "NO TRADE";
+    signal.className = "signal yellow";
+  }
+}
 </script>
 </body>
 </html>
